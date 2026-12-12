@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Mail</title>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{color-scheme:dark;background:radial-gradient(circle at 50% 0,#244a7a,#0b1d3a 60%) #0b1d3a fixed;color:#eef4fb;font:16px/1.5 Lora,Georgia,serif;min-height:100vh;padding:20px 14px}
+h1,h2{font-family:'Berkshire Swash',Georgia,cursive;font-weight:400;text-align:center}
+h1{font-size:clamp(2rem,7vw,3rem);margin-bottom:18px}
+main{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;max-width:1000px;margin:auto}
+#form{flex:1 1 300px;max-width:400px}
+.stage{flex:1 1 320px;max-width:540px;min-width:0}
+label{display:block;margin-top:12px}
+input,textarea{width:100%;font:inherit;color:#1c1c28;background:#fdf8ee;border:2px solid #e0ad4f;border-radius:8px;padding:9px}
+textarea{resize:none}
+small{display:block;text-align:right;color:#bcd3f2}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+button,a.btn{font:inherit;color:#eef4fb;background:#ffffff14;border:1px solid #e0ad4f;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.main{background:#9c2140}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.card{background:#fdf8ee;color:#2a1a22;border-radius:16px;padding:10px;box-shadow:0 20px 50px #0008;overflow-wrap:anywhere;text-align:center}
+canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;cursor:pointer;touch-action:manipulation}
+.card h2{color:#9c2140;font-size:1.8rem;margin-top:10px}
+#cmsg{padding:6px 12px;white-space:pre-line}
+#cfrom{font-style:italic;padding-bottom:8px}
+#hint,#status{text-align:center;color:#bcd3f2;margin-top:10px}
+#link{margin-top:8px;font-size:.85rem}
+.view #form{display:none}
+body:not(.view) #mine{display:none}
+[hidden]{display:none!important}
+
+html{background:linear-gradient(#060d26,#14336a 55%,#4c6fa8) #060d26;background-attachment:fixed}
+body{background:none;padding-bottom:110px}
+body::before,body::after{content:"";position:fixed;pointer-events:none}
+body::before{inset:0;z-index:-1;background-image:radial-gradient(2px 2px at 20px 30px,#fff,#0000),radial-gradient(3px 3px at 90px 130px,#fffc,#0000),radial-gradient(1.5px 1.5px at 160px 70px,#fff,#0000);background-size:200px 200px;animation:fall 12s linear infinite}
+body::after{left:0;right:0;bottom:0;height:190px;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23123a4a%22%20d%3D%22M30%2080L68%20200H-8Z%22/%3E%3Cpath%20fill%3D%22%23123a4a%22%20d%3D%22M75%20115L102%20200H48Z%22/%3E%3Cpath%20fill%3D%22%23123a4a%22%20d%3D%22M130%20140L149%20200H111Z%22/%3E%3Cpath%20fill%3D%22%23123a4a%22%20d%3D%22M470%20130L492%20200H448Z%22/%3E%3Cpath%20fill%3D%22%23123a4a%22%20d%3D%22M520%2065L563%20200H477Z%22/%3E%3Cpath%20fill%3D%22%23123a4a%22%20d%3D%22M575%20105L605%20200H545Z%22/%3E%3Cpath%20fill%3D%22%23cfe0f5%22%20d%3D%22M0%20160Q150%20115%20320%20170T600%20145V200H0Z%22/%3E%3Cpath%20fill%3D%22%23eef5ff%22%20d%3D%22M0%20185Q200%20150%20380%20188T600%20180V200H0Z%22/%3E%3C/svg%3E") center/100% 100%}
+@keyframes fall{to{background-position:0 200px}}
+.lights{height:34px;margin:-20px -14px 6px;background:radial-gradient(ellipse 6px 9px at 20px 20px,#ff5a6e 90%,#0000),radial-gradient(ellipse 6px 9px at 60px 24px,#ffd166 90%,#0000),radial-gradient(ellipse 6px 9px at 100px 20px,#5ee08a 90%,#0000),radial-gradient(ellipse 6px 9px at 140px 24px,#6cc8ff 90%,#0000),linear-gradient(#0000 8px,#1d4d38 8px 11px,#0000 11px);background-size:160px 34px;filter:drop-shadow(0 0 6px #ffe9a8);animation:twinkle 1.4s ease-in-out infinite alternate}
+@keyframes twinkle{to{filter:drop-shadow(0 0 1px #ffe9a8) brightness(.8)}}
+h1{color:#fff3d6;text-shadow:0 3px 0 #9c2140,0 0 28px #ffd16688}
+#form,.card{border:9px solid #0000;border-radius:18px;background:linear-gradient(#fffaf0,#f8ecd4) padding-box,repeating-linear-gradient(45deg,#b3203f 0 12px,#fffaf0 12px 20px,#1f6148 20px 32px,#fffaf0 32px 40px) border-box;box-shadow:0 22px 55px #0009}
+#form{padding:16px;color:#4a1426}
+#form>p:first-child{text-align:center;font:1.4rem 'Berkshire Swash',cursive}
+label{margin-top:16px;color:#9c2140;font:1.2rem 'Berkshire Swash',cursive}
+.box{position:relative;margin-top:10px}
+.box::before{content:"";position:absolute;left:-6px;right:-6px;top:-11px;height:24px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2028%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%2014Q4%201%2030%204Q60-3%2095%204Q130-2%20165%203Q196%202%20200%2014Q190%2020%20181%2013Q174%209%20164%2014Q156%2026%20146%2014Q120%208%20100%2013Q90%2019%2080%2012Q55%208%2044%2014Q36%2028%2027%2014Q14%208%200%2014Z%22/%3E%3C/svg%3E") center/100% 100%;filter:drop-shadow(0 2px 1px #0004);pointer-events:none}
+.box input,.box textarea{display:block;border:3px solid #b3203f;border-radius:16px;padding:16px 14px 10px;background:#fff;box-shadow:0 0 0 3px #e0ad4f,0 7px 14px #4a142633,inset 0 2px 8px #9c214022;outline:0;transition:box-shadow .2s,border-color .2s}
+.box textarea{line-height:28px;background:repeating-linear-gradient(#fff 0 27px,#f0d9c8 27px 28px) local;background-position:0 16px}
+.box input:focus,.box textarea:focus{border-color:#1f6148;box-shadow:0 0 0 3px #ffd166,0 0 22px #ffb637aa}
+small{color:#7a5560;margin-top:6px}
+#form button,#form a.btn{color:#fff;background:linear-gradient(#2c7d5d,#17503a);border:2px solid #e0ad4f;border-radius:99px;box-shadow:0 4px 0 #0f3327}
+#form .picks button{color:#4a1426;background:#fff;box-shadow:0 4px 0 #e3c99a;border-radius:14px;padding:10px 4px}
+#form button.main,#form .picks button[aria-pressed=true]{color:#fff;background:linear-gradient(#c22a4e,#8b1735);box-shadow:0 4px 0 #5c1022}
+#form button:active,#form a.btn:active{transform:translateY(3px);box-shadow:none}
+#form #status{color:#1f6148}
+#link{background:#fff;border:2px dashed #b3203f}
+.stage .row button{background:#9c2140;border-radius:99px}
+#hint{color:#fff;text-shadow:0 1px 4px #000}
+@media (prefers-reduced-motion:reduce){body::before,.lights{animation:none}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div>
+<h1 id="title">Christmas Mail</h1>
+<main>
+  <section id="form">
+    <p>Choose a card</p>
+    <div class="picks" id="picks"></div>
+    <label for="t">Friend’s name</label><div class="box"><input id="t" maxlength="24" placeholder="Nimal"></div>
+    <label for="m">Your greeting</label><div class="box"><textarea id="m" rows="4" maxlength="200" placeholder="Wishing you a joyful Christmas!"></textarea></div><small id="count"></small>
+    <label for="f">Your name</label><div class="box"><input id="f" maxlength="24" placeholder="Your name"></div>
+    <div class="row">
+      <button class="main" id="copy">Copy card link</button>
+      <button id="share" hidden>Share</button>
+      <a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+    <input id="link" readonly aria-label="Card link">
+    <p id="status" role="status"></p>
+  </section>
+  <section class="stage">
+    <div class="card">
+      <canvas id="c" width="600" height="450" tabindex="0" aria-label="Interactive Christmas scene"></canvas>
+      <h2 id="cto"></h2><p id="cmsg"></p><p id="cfrom"></p>
+    </div>
+    <p id="hint"></p>
+    <div class="row"><button id="music">Play music</button><button class="main" id="mine">Make your own card</button></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d');
+const R=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+const COL=['#e8475f','#ffd166','#5ec8f2','#c78bff','#7be08a','#fff'];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let card=0, st, parts=[], flakes=Array.from({length:130},()=>({x:R(0,600),y:R(0,450),r:R(1,3),vx:0,vy:0}));
+
+function disc(a,b,r,f,glow=0){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=x.shadowColor=f;x.shadowBlur=glow;x.fill();x.shadowBlur=0}
+function box(a,b,w,h,f){x.fillStyle=f;x.fillRect(a,b,w,h)}
+function path(p){x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath()}
+function poly(p,f){path(p);x.fillStyle=f;x.fill()}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,450);g.addColorStop(0,a);g.addColorStop(1,b);box(0,0,600,450,g)}
+function snow(){flakes.forEach(f=>{f.x=(f.x+f.vx+600)%600;f.y=(f.y+f.vy+(calm?0:f.r*.35)+450)%450;f.vx*=.96;f.vy*=.96;disc(f.x,f.y,f.r,'#ffffffcc')})}
+function burst(a,b,n=40){for(let i=0;i<n;i++){const d=R(0,6.3),v=R(1,6);parts.push({x:a,y:b,vx:Math.cos(d)*v,vy:Math.sin(d)*v,l:1,c:pick(COL)})}}
+function sparks(){parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.l-=.014;x.globalAlpha=Math.max(p.l,0);disc(p.x,p.y,3,p.c,8)});x.globalAlpha=1}
+
+const CARDS=[
+{name:'🌲 Tree',hint:'Tap to hang lights. Fill the tree to wake the star.',
+ init(){const l=[];for(let i=0;i<6;i++)l.push(this.spot());return{l}},
+ spot(){const y=R(130,370);return[300+R(-1,1)*(y-80)*.4,y,pick(COL)]},
+ draw(s){bg('#08132e','#2d5288');box(0,390,600,60,'#e5eefb');box(282,370,36,42,'#6b3a2a');
+  [[70,220],[130,305],[190,390]].forEach(([t,b])=>poly([[300,t],[300+(b-t)*.72,b],[300-(b-t)*.72,b]],'#1f6148'));
+  st.l.forEach(([a,b,k],i)=>disc(a,b,7,k,10+8*Math.sin(s*4+i)));
+  const full=st.l.length>=24,p=[];for(let i=0;i<10;i++){const r=i%2?11:27,d=i*.628-1.57;p.push([300+r*Math.cos(d),70+r*Math.sin(d)])}
+  x.shadowColor='#ffd166';x.shadowBlur=full?40:0;poly(p,full?'#ffd166':'#77704f');x.shadowBlur=0;snow()},
+ tap(){for(let i=0;i<3;i++)st.l.push(this.spot());if(st.l.length>60)st.l.splice(0,3);if(st.l.length>=24)burst(300,70,20)}},
+{name:'⛄ Snowman',hint:'Tap to stir the snow and make the snowman jump.',
+ init:()=>({j:0}),
+ draw(){bg('#163463','#7fa8d8');disc(490,80,35,'#fdf3cf',25);disc(300,590,230,'#eef5ff');
+  const y=-Math.sin(st.j*Math.PI)*60;st.j=Math.max(st.j-.03,0);
+  disc(300,330+y,70,'#fff');disc(300,235+y,50,'#fff');disc(300,165+y,36,'#fff');
+  box(262,132+y,76,9,'#222');box(276,90+y,48,44,'#222');box(276,120+y,48,9,'#9c2140');
+  disc(287,158+y,4,'#222');disc(313,158+y,4,'#222');poly([[300,167+y],[345,175+y],[300,180+y]],'#f28c28');
+  box(262,194+y,76,16,'#e8475f');box(312,200+y,18,55,'#e8475f');
+  [235,265,310].forEach(b=>disc(300,b+y,6,'#333'));snow()},
+ tap(){st.j=1;flakes.forEach(f=>{f.vx=R(-9,9);f.vy=R(-12,6)})}},
+{name:'🎁 Gift',hint:'Tap the present to open it.',
+ init:()=>({o:false,p:0}),
+ draw(){bg('#5c1022','#b8344f');snow();st.p+=((st.o?1:0)-st.p)*.08;const p=st.p;
+  if(st.o){x.font='110px serif';x.textAlign='center';x.fillText('💝',300,270-p*120)}
+  box(200,235,200,150,'#2a7a5a');box(285,235,30,150,'#ffd166');
+  x.save();x.translate(300+p*170,220-p*80);x.rotate(p*.6);
+  box(-115,-22,230,44,'#1f6148');box(-15,-22,30,44,'#ffd166');disc(-22,-35,20,'#ffd166');disc(22,-35,20,'#ffd166');x.restore()},
+ tap(){st.o=true;burst(300,230,90)}},
+{name:'🎆 Night sky',hint:'Tap anywhere in the sky to set off fireworks.',
+ init:()=>({n:0}),
+ draw(s){bg('#050b22','#27406e');for(let i=0;i<60;i++)disc(i*97%600,i*53%300,1+Math.sin(s*2+i)*.6,'#fff');
+  for(let i=0;i<7;i++){const a=i*90,h=60+i*37%50;box(a+10,420-h,65,h,'#10162e');poly([[a,420-h],[a+42,385-h],[a+85,420-h]],'#e5eefb');box(a+32,440-h,18,18,'#ffd36b')}
+  box(0,415,600,35,'#e5eefb');
+  if(++st.n%80==0)burst(R(80,520),R(60,200));snow()},
+ tap(a,b){burst(a,b,70)}},
+{name:'🔥 Fireside',hint:'Tap to stoke the fire.',
+ init:()=>({h:0}),
+ draw(s){bg('#4a2130','#2b1420');box(130,150,340,260,'#8f4a38');box(105,130,390,30,'#e0ad4f');box(190,230,220,180,'#160b0b');
+  st.h=Math.max(st.h-.008,0);
+  [['#e8475f',1],['#ff9f4a',.72],['#ffd166',.45]].forEach(([col,k])=>{for(let i=0;i<5;i++){const a=240+i*30,h=(75+25*Math.sin(s*7+i*2+k*5))*k*(1+st.h*.7);poly([[a-28*k,390],[a,390-h],[a+28*k,390]],col)}});
+  box(215,385,170,18,'#5a3420');box(0,410,600,40,'#6b3a2a');
+  const n=(Array.from($('t').value.trim())[0]||'★').toUpperCase();
+  [150,300,450].forEach((a,i)=>{const col=i==1?'#2a7a5a':'#c0304a';box(a-18,160,36,62,col);box(a-18,200,56,26,col);box(a-22,157,44,14,'#fff');x.fillStyle='#fff';x.font='22px serif';x.textAlign='center';x.fillText(n,a,195)});
+  disc(300,95,30,'#1f6148');disc(300,95,15,'#4a2130');disc(300,122,8,'#e8475f');sparks()},
+ tap(){st.h=1;burst(300,340,25)}},
+{name:'🍪 Cookie',hint:'Decorate the gingerbread friend: tap it to add sweets.',
+ init:()=>({d:[]}),
+ shape(){x.beginPath();x.arc(300,115,65,0,7);x.roundRect(245,165,110,180,40);x.roundRect(160,190,280,55,27);x.roundRect(230,300,60,120,28);x.roundRect(310,300,60,120,28)},
+ draw(){bg('#1f6148','#0f3327');disc(300,245,215,'#eef4fb');this.shape();x.fillStyle='#b8743a';x.fill();
+  disc(278,100,8,'#3d1b06');disc(322,100,8,'#3d1b06');x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.arc(300,120,28,.4,2.7);x.stroke();
+  st.d.forEach(([a,b,k])=>{disc(a,b,11,k);disc(a-3,b-3,3,'#ffffffaa')});snow()},
+ tap(a,b){this.shape();if(x.isPointInPath(a,b)){st.d.push([a,b,pick(COL.slice(0,5))]);if(st.d.length>80)st.d.shift()}else burst(a,b,15)}}
+];
+
+function choose(i){
+  card=i;st=CARDS[i].init();parts=[];$('hint').textContent=CARDS[i].hint;
+  [...$('picks').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+}
+CARDS.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k.name;b.onclick=()=>{choose(i);update()};$('picks').append(b)});
+
+const clamp=(s,n)=>Array.from(s||'').slice(0,n).join('');
+function limit(){
+  const w=[...$('m').value.matchAll(/\S+/g)];
+  if(w.length>30)$('m').value=$('m').value.slice(0,w[29].index+w[29][0].length);
+  $('count').textContent=Math.min(w.length,30)+' / 30 words (200 characters max)';
+}
+function update(){
+  limit();
+  const t=$('t').value.trim(),m=$('m').value.trim(),f=$('f').value.trim();
+  $('cto').textContent=t?'Merry Christmas, '+t+'!':'Merry Christmas!';
+  $('cmsg').textContent=m||'Wishing you a joyful Christmas!';
+  $('cfrom').textContent=f?'With love, '+f:'';
+  const url=location.href.split('#')[0]+'#'+new URLSearchParams({c:card,t,m,f});
+  $('link').value=url;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent('A Christmas card for you 🎄 '+url);
+}
+function load(){
+  const p=new URLSearchParams(location.hash.slice(1)),view=p.has('c');
+  document.body.classList.toggle('view',view);
+  $('t').value=clamp(p.get('t'),24);$('m').value=clamp(p.get('m'),200);$('f').value=clamp(p.get('f'),24);
+  $('title').textContent=view?'A card for you':'Christmas Mail';
+  choose(CARDS[+p.get('c')]?+p.get('c'):0);update();
+}
+['t','m','f'].forEach(id=>$(id).oninput=update);
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('link').value);$('status').textContent='Link copied. Paste it to your friend.'}
+  catch{$('link').select();$('status').textContent='Select the link above and copy it.'}
+  if(location.protocol=='file:')$('status').textContent+=' Upload the site first, as this link only works on your computer.';
+};
+if(navigator.share){$('share').hidden=false;$('share').onclick=()=>navigator.share({title:'A Christmas card for you',url:$('link').value}).catch(()=>{})}
+$('mine').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);load()};
+onhashchange=onpopstate=load;
+
+c.onpointerdown=e=>{const r=c.getBoundingClientRect();CARDS[card].tap((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*450/r.height)};
+c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();CARDS[card].tap(300,250)}};
+
+// Jingle Bells, synthesised in the browser
+let ac,timer,n=0;
+const F={C:523,D:587,E:659,F:698,G:784}, tune='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2'.split(' ');
+function play(){
+  const k=tune[n++%tune.length],o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.value=F[k[0]];g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);
+  o.connect(g).connect(ac.destination);o.start();o.stop(t+.8);
+  timer=setTimeout(play,parseFloat(k.slice(1))*270);
+}
+$('music').onclick=()=>{
+  if(timer){clearTimeout(timer);timer=0}else{ac=ac||new AudioContext();ac.resume();n=0;play()}
+  $('music').textContent=timer?'Stop music':'Play music';
+};
+
+load();
+(function loop(ms){CARDS[card].draw((ms||0)/1000);if(card!=4)sparks();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
